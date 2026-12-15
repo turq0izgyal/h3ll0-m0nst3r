@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M0NSTER GOT SOME BARS.html</title>
+    <style>
+      html:before {
+  
+  background-image: url('https://giffiles.alphacoders.com/171/171450.gif')
+;
+  content: "";
+  height: 700%;
+  left: -50%;
+  opacity:.09;
+  position: absolute;
+  background-size:cover;
+  top: -410%;
+  width: 600%;
+  pointer-events:none;
+}
+* {
+            box-sizing: border-box;
+        }
+        
+  
+@keyframes grain {
+  0%, 100% { transform:translate(0, 0) }
+  10% { transform:translate(-5%, -10%) }
+  20% { transform:translate(-15%, 5%) }
+  30% { transform:translate(7%, -25%) }
+  40% { transform:translate(-5%, 25%) }
+  50% { transform:translate(-15%, 10%) }
+  60% { transform:translate(15%, 0%) }
+  70% { transform:translate(0%, 15%) }
+  80% { transform:translate(3%, 35%) }
+  90% { transform:translate(-10%, 10%) }
+}
+        html, body {
+            background-color: rgba(0, 0, 0, 0.74) !important;
+          
+        overflow: hidden !important;
+        height: 100% !important;
+        width: 100% !important;      
+        margin: 0 !important ;
+        padding: 0 !important;          
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            user-select: none;
+            -webkit-font-smoothing: none;
+        }
+
+      /* Main interactive stage with blocky 144p compression */
+        #stage {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            filter: url(#low-bitrate-filter) contrast(118%);
+        }
+
+        /* Apply low-quality compression look to the background media */
+        .media-slot img,
+        .media-slot video,
+        .media-slot canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: pixelated;
+            filter: contrast(138%) saturate(78%);
+    }
+
+        #top-chrome {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #5b5b66;
+            pointer-events: none;
+        }
+
+        #top-chrome button {
+            pointer-events: auto;
+            background: transparent;
+            border: none;
+            color: #5b5b66;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 2px 4px;
+        }
+
+        #top-chrome button:hover {
+            color: #c8c8d4;
+            text-decoration: underline;
+        }
+
+        #bottom-chrome {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 18px;
+            color: #45454f;
+            pointer-events: none;
+        }
+
+        #stage {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+ /* Low-resolution bitmap canvas that datamoshes / smears a corner of each page */
+        #corner-eater-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 50;
+            pointer-events: none;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        /* Background media */
+        .media-slot img,
+        .media-slot video,
+        .media-slot canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        #media-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .media-slot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            border: 1px solid #222228;
+            background: #0c0c0f;
+            padding: 3px;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+            transition: filter 0.06s linear;
+        }
+
+        .media-slot img,
+        .media-slot video,
+        .media-slot canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: pixelated;
+        }
+
+        .media-slot-tag {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            color: #4f4f58;
+            margin-top: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .media-slot.can-unmute {
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .media-slot.glitch-slice {
+            transform: translate(calc(-50% + 9px), -50%) skewX(-8deg);
+            filter: contrast(165%) saturate(150%);
+            box-shadow: -4px 0 0 rgba(255, 30, 86, 0.55), 4px 0 0 rgba(0, 220, 255, 0.55);
+        }
+
+        #corrupt-half-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+            display: none;
+        }
+
+        #corrupt-half-layer.active {
+            display: block;
+        }
+
+        .white-crash-slab {
+            position: absolute;
+            background: #f4f4f2;
+            color: #161618;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 13px;
+            padding: 18px 20px;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px #dcdcd8;
+        }
+
+        .broken-img-placeholder {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #b8b8b4;
+            background: #ffffff;
+            padding: 3px 6px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #4a4a4e;
+            margin: 6px 8px 6px 0;
+        }
+
+        .broken-img-icon {
+            display: inline-block;
+            width: 12px;
+            height: 14px;
+            border: 1px solid #888;
+            position: relative;
+            background: linear-gradient(135deg, #d8d8d8 45%, #f55 46%, #f55 54%, #9ad 55%);
+        }
+
+        .raw-dump-text {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 21px;
+            line-height: 1.45;
+            color: #55555a;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+
+        #lines-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        .still-line {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: auto;
+            background: rgba(7, 7, 9, 0.78);
+            border: none;
+            padding: 4px 7px;
+            color: #dcdce2;
+            cursor: pointer;
+            text-align: left;
+            max-width: min(300px, 44vw);
+            line-height: 1.38;
+            text-shadow: 0 1px 2px #000000;
+            transition: color 0.1s ease, background-color 0.1s ease;
+        }
+
+        .still-line.on-white-slab {
+            background: transparent;
+            color: #111113;
+            text-shadow: none;
+        }
+
+        .still-line.on-white-slab:hover,
+        .still-line.on-white-slab:focus {
+            background: rgba(0, 0, 0, 0.07);
+            color: #000000;
+            text-decoration: underline;
+            text-decoration-color: #000000;
+        }
+
+        .font-times {
+            font-family: "Times New Roman", Times, serif;
+            font-size: clamp(15px, 1.9vw, 19px);
+        }
+
+        .font-comic {
+            font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+            font-size: clamp(14px, 1.75vw, 17px);
+            letter-spacing: 0.01em;
+        }
+
+        .font-arial {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: clamp(14px, 1.7vw, 17px);
+        }
+
+        .has-underline {
+            text-decoration: underline;
+            text-decoration-color: #555563;
+            text-underline-offset: 3px;
+        }
+
+        .still-line:hover,
+        .still-line:focus {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+            text-decoration: underline;
+            text-decoration-color: #ffffff;
+            outline: none;
+        }
+
+        .still-line.glitch-corrupt {
+            color: #9ba0a8;
+            letter-spacing: 0.1em;
+        }
+
+        .still-line.glitch-comic-flip {
+            font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+            color: #f2f2f7;
+        }
+
+        #easter-egg-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 30;
+            pointer-events: none;
+            overflow: hidden;
+        } 
+
+        .niconico-egg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            white-space: nowrap;
+            pointer-events: auto;
+            background: transparent;
+            border: none;
+            padding: 4px 8px;
+            font-family: "Comic Sans MS", "MS PGothic", Arial, sans-serif;
+            font-size: clamp(15px, 1.9vw, 19px);
+            font-weight: bold;
+            color: rgba(235, 235, 242, 0.86);
+            text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+            cursor: pointer;
+            will-change: transform;
+        }
+
+        .niconico-egg:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .modern-whisper {
+            position: absolute;
+            z-index: 15;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            font-size: 11px;
+            color: #555562;
+            pointer-events: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tiny-spinner {
+            width: 9px;
+            height: 9px;
+            border: 1.5px solid #35353e;
+            border-top-color: #7c7c8a;
+            border-radius: 50%;
+            animation: spinSlow 1.4s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            to { transform: rotate(360deg); }
+        }
+
+        .unread-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4e6b8a;
+            display: inline-block;
+        }
+
+        .center-screen {
+            position: absolute;
+            inset: 0;
+            z-index: 35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .plain-sheet {
+            width: 100%;
+            max-width: 520px;
+            text-align: left;
+        }
+
+        .sheet-header {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            color: #6c6c78;
+            border-bottom: 1px solid #222229;
+            padding-bottom: 8px;
+            margin-bottom: 22px;
+        }
+
+        .intro-copy {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 19px;
+            line-height: 1.65;
+            color: #d2d2da;
+            margin: 0 0 18px 0;
+        }
+
+        .comic-aside {
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+            font-size: 19px;
+            color: #7c7c88;
+            margin-bottom: 24px;
+        }
+
+        .plain-link-btn {
+            background: transparent;
+            border: none;
+            padding: 2px 0;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 17px;
+            color: #a8b8d0;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .plain-link-btn:hover {
+            color: #ffffff;
+        }
+
+        .poem-container {
+            margin: 14px 0 28px 0;
+        }
+
+        .final-verse {
+            font-family: "Times New Roman", Times, serif;
+            font-size: clamp(18px, 2.3vw, 22px);
+            line-height: 1.75;
+            color: #e4e4ec;
+            margin-bottom: 8px;
+        }
+
+        .final-verse.is-egg {
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+            font-size: clamp(17px, 2.2vw, 21px);
+            color: #f0f0f6;
+        }
+
+        .final-verse.is-recovered {
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(16px, 2.0vw, 19px);
+            color: #d6d6e0;
+        }
+
+        .verse-tag {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #6c6c7a;
+            margin-left: 6px;
+            vertical-align: baseline;
+        }
+
+        .final-footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            border-top: 1px solid #222229;
+            padding-top: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+        }
+
+        .final-footer-links button {
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            color: #8a8a98;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .final-footer-links button:hover {
+            color: #ffffff;
+        }
+
+        #copy-status {
+            color: #6f6f7d;
+            font-size: 11px;
+        }
+
+        #transition-tear {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            pointer-events: none;
+            display: none;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.05) 0px,
+                    rgba(255, 255, 255, 0.05) 2px,
+                    transparent 2px,
+                    transparent 6px
+                );
+        }
+
+        #transition-tear.active {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .still-line {
+                max-width: 72vw;
+            }
+        }
+       
+    </style>
+</head>
+<body>
+<!--images-->
+    <div class="background"></div>
+    <div class="background2"></div>
+    <div class="fuzzy-overlay"></div>
+    <div class="codeheader"></div>
+    
+    <header id="top-chrome">
+        <span id="chrome-title">index.html</span>
+        <button id="chrome-reset" type="button">[start over]</button>
+    </header>
+
+    <footer id="bottom-chrome">
+        <span id="chrome-counter">00 / 05</span>
+        <span id="chrome-status">save ur files</span>
+    </footer>
+
+    <main id="stage">
+        <div id="media-layer"></div>
+        <div id="corrupt-half-layer" aria-hidden="true"></div>
+        <div id="lines-layer"></div>
+        <div id="easter-egg-layer"></div>
+        <div id="modern-hint-slot"></div>
+        <div id="screen-overlay" class="center-screen"></div>
+        <canvas id="corner-eater-canvas"></canvas>
+    </main>
+
+    <div id="transition-tear" aria-hidden="true"></div>
+
+    <script>
+        const CORRUPT_DOWNLOAD = {
+            src: "shitpost 4.mp4",
+            filename: "corrupted_monster_0x04.mp4"
+        };
+
+        const SECRET_ALL_FLOATING_DOWNLOAD = {
+            src: "sitpost2.mp4",
+            filename: "sitpost2.mp4"
+        };
+
+        const SECRET_TEXT_VIDEOS = {
+            "sound": {
+                src: "shitpost3.mp4",
+             
+            },
+            "happening": {
+                  src:"happening.mp4",
+                 
+                 },
+             "lullaby":{
+                   src:"shitposting1.mp4",
+                
+                  },
+             "monster": {
+                    src:"",
+                  }
+    
+    };
+
+        const PAGES = [
+            {
+                id: "01",
+                title: "hello world.html",
+                modernHint: { text: "seen 2m ago", type: "dot", x: 84, y: 12 },
+                media: [
+                    {
+                        type: "gif",
+                        src: "suffering.gif",
+                        x: 26,
+                        y: 64,
+                        width: 768,
+                        height: 918
+                    },
+                    {
+                        type: "video",
+                        src: "Video-34429.mp4",
+                        sound: true,
+                        x: 74,
+                        y: 66,
+                        width: 284,
+                        height: 322
+                    },
+                    {
+                        type: "video",
+                        src: "Video-75569.mp4",
+                        sound: true,
+                        x: 64,
+                        y: 26,
+                        width: 584,
+                        height: 322
+                    }
+                ],
+                lines: [
+                    { text: "light and spoons", x: 54, y: 24, font: "times", underline: true },
+                    { text: "playing by the lake", x: 22, y: 68, font: "comic", underline: false },
+                    { text: "static noise on my tongue", x: 76, y: 36, font: "arial", underline: true },
+                    { text: "wet socks", x: 48, y: 52, font: "times", underline: false },
+                    { text: "little birdie", x: 34, y: 82, font: "comic", underline: true }
+                ],
+                easterEgg: {
+                    text: "the sound of a spoon on teeth",
+                    y: 44
+                }
+            },
+            {
+                id: "02",
+                title: "heh.html",
+                modernHint: { text: "buffering...", type: "spinner", x: 16, y: 14 },
+                media: [
+                    {
+                        type: "video",
+                        src: "Video-40232.mp4",
+                        sound: true,
+                        x: 68,
+                        y: 28,
+                        width: 476,
+                        height: 432
+                    },
+                    {
+                        type: "video",
+                        src: "Video-12479.mp4",
+                        sound: true,
+                        x: 24,
+                        y: 58,
+                        width: 532,
+                        height: 842
+                    },
+                    {
+                        type: "video",
+                        src: "Video-77036.mp4",
+                        sound: true,
+                        x: 78,
+                        y: 76,
+                        width: 336,
+                        height: 496
+                    }
+                ],
+                lines: [
+                    { text: "echoes loud silence", x: 32, y: 26, font: "times", underline: true },
+                    { text: "saved this video twice", x: 64, y: 52, font: "comic", underline: false },
+                    { text: "running through the valley", x: 26, y: 82, font: "arial", underline: true },
+                    { text: "sound breaking ears", x: 52, y: 72, font: "times", underline: false },
+                    { text: "snow by the door", x: 46, y: 39, font: "comic", underline: true }
+                ],
+                easterEgg: {
+                    text: "as the sound of the eyes",
+                    y: 62
+                }
+            },
+            {
+                id: "03",
+                title: "uwu.html",
+                modernHint: { text: "1 unread message", type: "dot", x: 82, y: 86 },
+                media: [
+                    {
+                        type: "video",
+                        src: "Video-86072.mp4",
+                        sound: true,
+                        x: 34,
+                        y: 32,
+                        width: 384,
+                        height: 416
+                    },
+                    {
+                        type: "video",
+                        src: "Video-72530.mp4",
+                        sound: true,
+                        x: 72,
+                        y: 56,
+                        width: 272,
+                        height: 990
+                    }
+                ],
+                lines: [
+                    { text: "half a sentence for", x: 66, y: 26, font: "times", underline: true },
+                    { text: "the mirror sees", x: 24, y: 56, font: "comic", underline: false },
+                    { text: "a cirlce of sticks", x: 46, y: 76, font: "times", underline: true },
+                    { text: "you weren't there", x: 74, y: 38, font: "arial", underline: false },
+                    { text: "the monster", x: 30, y: 70, font: "times", underline: false }
+                ],
+                easterEgg: {
+                    text: "fingers in dirt dancing",
+                    y: 20
+                }
+            },
+            {
+                id: "04",
+                title: "//////////.html",
+                modernHint: { text: "auto-play: on", type: "spinner", x: 18, y: 85 },
+                media: [
+                    {
+                        type: "video",
+                        src: "Video-47587.mp4",
+                        sound: true,
+                        x: 28,
+                        y: 38,
+                        width: 464,
+                        height: 614
+                    },
+                    {
+                        type: "video",
+                        src: "Video-43222.mp4",
+                        sound: true,
+                        x: 74,
+                        y: 32,
+                        width: 344,
+                        height: 922
+                    },
+                    {
+                        type: "video",
+                        src: "Video-3535.mp4",
+                        sound: true,
+                        x: 56,
+                        y: 74,
+                        width: 378,
+                        height: 308
+                    }
+                ],
+                lines: [
+                    { text: "sheep falling asleep", x: 52, y: 24, font: "times", underline: false },
+                    { text: "a lullaby for the awake", x: 26, y: 64, font: "comic", underline: true },
+                    { text: "spinning through the code", x: 72, y: 54, font: "times", underline: true },
+                    { text: "my hands filled with holes", x: 34, y: 78, font: "arial", underline: false },
+                    { text: "past the tree doth life", x: 50, y: 46, font: "times", underline: false }
+                ],
+                easterEgg: {
+                    text: "mold capturing the innocent one",
+                    y: 36
+                }
+            },
+            {
+                id: "05",
+                title: "moc.retsnom",
+                modernHint: { text: "archived · read-only", type: "dot", x: 82, y: 14 },
+                media: [
+                    {
+                        type: "video",
+                        src: "Video-5531.mp4",
+                        sound: true,
+                        x: 68,
+                        y: 62,
+                        width: 346,
+                        height: 346
+                    },
+                    {
+                        type: "video",
+                        src: "Video-54878.mp4",
+                        sound: true,
+                        x: 28,
+                        y: 36,
+                        width: 380,
+                        height: 418
+                    }
+                ],
+                lines: [
+                    { text: "remembering the teeth that fell", x: 56, y: 28, font: "times", underline: true },
+                    { text: "a cold night", x: 26, y: 62, font: "comic", underline: false },
+                    { text: "a vision of the dream man", x: 44, y: 78, font: "times", underline: true },
+                    { text: "sound asleep", x: 74, y: 36, font: "arial", underline: false },
+                    { text: "it's happening to everybody", x: 34, y: 52, font: "times", underline: false }
+                ],
+                easterEgg: {
+                    text: "missing a day to breathe",
+                    y: 68
+                }
+            }
+        ];
+
+        const state = {
+            view: "intro",
+            pageIndex: 0,
+            corruptPageIndex: -1,
+            corruptDownloadTriggered: false,
+            collected: [],
+            canvasLoops: [],
+            activeStreams: [],
+            eggTimeout: null,
+            eggAnimId: null,
+            glitchTimeout: null,
+            eaterInterval: null
+        };
+
+        const mediaLayerEl = document.getElementById("media-layer");
+        const corruptHalfLayerEl = document.getElementById("corrupt-half-layer");
+        const linesLayerEl = document.getElementById("lines-layer");
+        const easterEggLayerEl = document.getElementById("easter-egg-layer");
+        const modernHintSlotEl = document.getElementById("modern-hint-slot");
+        const screenOverlayEl = document.getElementById("screen-overlay");
+        const chromeTitleEl = document.getElementById("chrome-title");
+        const chromeCounterEl = document.getElementById("chrome-counter");
+        const chromeStatusEl = document.getElementById("chrome-status");
+        const transitionTearEl = document.getElementById("transition-tear");
+        const cornerEaterCanvas = document.getElementById("corner-eater-canvas");
+
+        function pickRandomCorruptPage() {
+            if (PAGES.length <= 1) return 0;
+            state.corruptPageIndex = 1 + Math.floor(Math.random() * (PAGES.length - 1));
+            state.corruptDownloadTriggered = false;
+        }
+
+        //CORNER DATAMOSH / REAL I-FRAME DROP & MOTION-VECTOR P-FRAME BLEED//
+       
+        function startCornerPixelEater(pageIndex) {
+            cancelAnimationFrame(state.eaterInterval);
+            if (!cornerEaterCanvas) return;
+
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const scale = 0.5;
+            const w = Math.max(320, Math.floor(vw * scale));
+            const h = Math.max(240, Math.floor(vh * scale));
+            cornerEaterCanvas.width = w;
+            cornerEaterCanvas.height = h;
+
+            const ctx = cornerEaterCanvas.getContext("2d", { willReadFrequently: true });
+            ctx.imageSmoothingEnabled = false;
+            ctx.clearRect(0, 0, w, h);
+
+          
+            const currFrame = document.createElement("canvas");
+            currFrame.width = w;
+            currFrame.height = h;
+            const cctx = currFrame.getContext("2d", { willReadFrequently: true });
+
+            const prevFrame = document.createElement("canvas");
+            prevFrame.width = w;
+            prevFrame.height = h;
+            const pctx = prevFrame.getContext("2d", { willReadFrequently: true });
+
+            function snapshotStage(targetCtx) {
+                // Match the exact dark background of the page
+                targetCtx.fillStyle = "#09090b";
+                targetCtx.fillRect(0, 0, w, h);
+
+                // 1) White crash slab if active
+                const slab = document.querySelector(".white-crash-slab");
+                if (slab) {
+                    const r = slab.getBoundingClientRect();
+                    targetCtx.fillStyle = "#f4f4f2";
+                    targetCtx.fillRect(r.left * scale, r.top * scale, r.width * scale, r.height * scale);
+                }
+
+                // 2) Live playing videos, GIFs, and canvases (exact pixels & border)
+                const slots = document.querySelectorAll(".media-slot");
+                slots.forEach(slot => {
+                    const sr = slot.getBoundingClientRect();
+                    if (sr.width <= 0 || sr.height <= 0) return;
+
+                    targetCtx.fillStyle = "#0c0c0f";
+                    targetCtx.fillRect(sr.left * scale, sr.top * scale, sr.width * scale, sr.height * scale);
+
+                    const mediaEl = slot.querySelector("video, img, canvas");
+                    if (!mediaEl) return;
+                    const r = mediaEl.getBoundingClientRect();
+                    if (r.width <= 0 || r.height <= 0) return;
+
+                    // Wait until videos decode their first frame so we don't snapshot black
+                    if (mediaEl.tagName === "VIDEO" && mediaEl.readyState < 2) return;
+
+                    try {
+                        targetCtx.drawImage(mediaEl, r.left * scale, r.top * scale, r.width * scale, r.height * scale);
+                    } catch (e) {}
+                });
+
+                // 3) Scattered poetic lines & Niconico floating text in their exact page colors
+                const textEls = document.querySelectorAll(".still-line, .niconico-egg");
+                textEls.forEach(el => {
+                    const r = el.getBoundingClientRect();
+                    if (r.width <= 0 || r.height <= 0) return;
+                    if (!el.classList.contains("on-white-slab") && !el.classList.contains("niconico-egg")) {
+                        targetCtx.fillStyle = "rgba(7, 7, 9, 0.78)";
+                        targetCtx.fillRect(r.left * scale, r.top * scale, r.width * scale, r.height * scale);
+                    }
+                    const txt = el.textContent || "";
+                    targetCtx.font = `${Math.max(8, Math.round(14 * scale))}px "Times New Roman", serif`;
+                    targetCtx.fillStyle = el.classList.contains("on-white-slab") ? "#111113" : "#dcdce2";
+                    targetCtx.fillText(txt, (r.left + 4) * scale, (r.top + r.height * 0.72) * scale);
+                });
+            }
+
+            // Pick a corner origin & inward drift vector
+            const corners = [
+                { ox: 0, oy: 0, vx: 1, vy: 1 },
+                { ox: w, oy: 0, vx: -1, vy: 1 },
+                { ox: w, oy: h, vx: -1, vy: -1 },
+                { ox: 0, oy: h, vx: 1, vy: -1 }
+            ];
+            const corner = corners[(pageIndex + Math.floor(Math.random() * 2)) % corners.length];
+
+            const mbSize = 12;
+            const mbCols = Math.ceil(w / mbSize);
+            const mbRows = Math.ceil(h / mbSize);
+            // 0 = untouched, 1 = active dark/empty I-frame, 2 = locked onto real media/text pixels
+            const mbState = new Uint8Array(mbCols * mbRows);
+            const frontier = [];
+            const maxMB = Math.floor(mbCols * mbRows * 0.52);
+            let activeCount = 0;
+
+            function activateMB(gx, gy) {
+                if (gx < 0 || gx >= mbCols || gy < 0 || gy >= mbRows) return;
+                const idx = gy * mbCols + gx;
+                if (mbState[idx] !== 0) return;
+                mbState[idx] = 1;
+                frontier.push([gx, gy]);
+
+                const px = gx * mbSize;
+                const py = gy * mbSize;
+                ctx.drawImage(currFrame, px, py, mbSize, mbSize, px, py, mbSize, mbSize);
+            }
+
+            snapshotStage(prevFrame.getContext("2d"));
+            snapshotStage(cctx);
+            activateMB(
+                corner.ox === 0 ? 0 : mbCols - 1,
+                corner.oy === 0 ? 0 : mbRows - 1
+            );
+
+            function estimateMotionVector(prevData, currData, bx, by) {
+                let bestDx = 0;
+                let bestDy = 0;
+                let bestDiff = Infinity;
+
+                for (let dy = -4; dy <= 4; dy += 2) {
+                    for (let dx = -4; dx <= 4; dx += 2) {
+                        const sx = Math.max(0, Math.min(w - mbSize, bx + dx));
+                        const sy = Math.max(0, Math.min(h - mbSize, by + dy));
+                        let diff = 0;
+                        for (let oy = 2; oy < mbSize; oy += 5) {
+                            for (let ox = 2; ox < mbSize; ox += 5) {
+                                const i1 = ((by + oy) * w + (bx + ox)) * 4;
+                                const i2 = ((sy + oy) * w + (sx + ox)) * 4;
+                                diff += Math.abs(currData[i1] - prevData[i2]) +
+                                        Math.abs(currData[i1 + 1] - prevData[i2 + 1]) +
+                                        Math.abs(currData[i1 + 2] - prevData[i2 + 2]);
+                            }
+                        }
+                        if (diff < bestDiff) {
+                            bestDiff = diff;
+                            bestDx = dx;
+                            bestDy = dy;
+                        }
+                    }
+                }
+                if (bestDiff < 24) {
+                    bestDx = corner.vx * (Math.random() < 0.5 ? 1 : 2);
+                    bestDy = Math.random() < 0.35 ? corner.vy : 0;
+                }
+                return [bestDx, bestDy];
+            }
+
+            let lastTime = 0;
+            function moshLoop(now) {
+                if (state.view !== "page") return;
+
+                if (now - lastTime >= 36) {
+                    lastTime = now;
+
+                    pctx.drawImage(currFrame, 0, 0);
+                    snapshotStage(cctx);
+
+                    // 1) Expand corrupted macroblock frontier from the corner
+                    const expandSteps = 6 + Math.floor(Math.random() * 6);
+                    for (let s = 0; s < expandSteps; s++) {
+                        if (frontier.length === 0 || activeCount >= maxMB) break;
+                        const pick = Math.floor(Math.pow(Math.random(), 0.72) * frontier.length);
+                        const [gx, gy] = frontier[pick];
+                        frontier.splice(pick, 1);
+                        activeCount++;
+
+                        const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+                        for (let d = 0; d < dirs.length; d++) {
+                            const nx = gx + dirs[d][0];
+                            const ny = gy + dirs[d][1];
+                            if (nx >= 0 && nx < mbCols && ny >= 0 && ny < mbRows && mbState[ny * mbCols + nx] === 0) {
+                                if (Math.random() < (ny === gy ? 0.82 : 0.56)) {
+                                    activateMB(nx, ny);
+                                }
+                            }
+                        }
+                    }
+
+                    const prevData = pctx.getImageData(0, 0, w, h).data;
+                    const currData = cctx.getImageData(0, 0, w, h).data;
+
+                    // 2) Pure motion-vector P-frame displacement using ONLY real page pixels
+                    for (let gy = 0; gy < mbRows; gy++) {
+                        for (let gx = 0; gx < mbCols; gx++) {
+                            const idx = gy * mbCols + gx;
+                            if (mbState[idx] === 0) continue;
+
+                            const bx = gx * mbSize;
+                            const by = gy * mbSize;
+
+                            // Capture real media/text pixels once they finish loading into this block
+                            if (mbState[idx] === 1) {
+                                const centerIdx = ((by + 6) * w + (bx + 6)) * 4;
+                                if (currData[centerIdx] > 18 || currData[centerIdx + 1] > 18 || currData[centerIdx + 2] > 20) {
+                                    ctx.drawImage(currFrame, bx, by, mbSize, mbSize, bx, by, mbSize, mbSize);
+                                    mbState[idx] = 2;
+                                    continue;
+                                }
+                            }
+
+                            const [mvx, mvy] = estimateMotionVector(prevData, currData, bx, by);
+                            const srcX = Math.max(0, Math.min(w - mbSize, bx - mvx));
+                            const srcY = Math.max(0, Math.min(h - mbSize, by - mvy));
+
+                            ctx.drawImage(
+                                cornerEaterCanvas,
+                                srcX, srcY, mbSize, mbSize,
+                                bx, by, mbSize, mbSize
+                            );
+                        }
+                    }
+                }
+
+                state.eaterInterval = requestAnimationFrame(moshLoop);
+            }
+
+            state.eaterInterval = requestAnimationFrame(moshLoop);
+        }
+
+        function clearPageTimers() {
+            state.canvasLoops.forEach(id => cancelAnimationFrame(id));
+            state.canvasLoops = [];
+            state.activeStreams.forEach(stream => {
+                stream.getTracks().forEach(track => track.stop());
+            });
+            state.activeStreams = [];
+            cancelAnimationFrame(state.eaterInterval);
+            clearTimeout(state.eggTimeout);
+            cancelAnimationFrame(state.eggAnimId);
+            easterEggLayerEl.innerHTML = "";
+            corruptHalfLayerEl.classList.remove("active");
+            corruptHalfLayerEl.innerHTML = "";
+            if (cornerEaterCanvas) {
+                const ectx = cornerEaterCanvas.getContext("2d");
+                ectx.clearRect(0, 0, cornerEaterCanvas.width, cornerEaterCanvas.height);
+            }
+        }
+
+       
+        function triggerScreenTear(callback) {
+            transitionTearEl.classList.add("active");
+            setTimeout(() => {
+                callback();
+                setTimeout(() => {
+                    transitionTearEl.classList.remove("active");
+                }, 45);
+            }, 65);
+        }
+
+        const MOJIBAKE_CHARS = ["繝", "ｻ", "ｹ", "ｺ", "ｦ", "ｱ", "ｲ", "ｳ", "ｴ", "ｵ", "?", "■"];
+
+        function corruptTextBriefly(str) {
+            return str.split("").map(ch => {
+                if (ch === " ") return " ";
+                return Math.random() < 0.35
+                    ? MOJIBAKE_CHARS[Math.floor(Math.random() * MOJIBAKE_CHARS.length)]
+                    : ch;
+            }).join("");
+        }
+
+        function startSurpriseGlitches() {
+            clearTimeout(state.glitchTimeout);
+
+            function scheduleNext() {
+                const waitMs = 6000 + Math.random() * 8000;
+                state.glitchTimeout = setTimeout(() => {
+                    if (state.view === "page") {
+                        performSingleGlitch();
+                    }
+                    scheduleNext();
+                }, waitMs);
+            }
+
+            scheduleNext();
+        }
+
+        function performSingleGlitch() {
+            if (state.view !== "page") return;
+            const roll = Math.random();
+
+            if (roll < 0.45) {
+                const slots = document.querySelectorAll(".media-slot");
+                if (slots.length > 0) {
+                    const targetSlot = slots[Math.floor(Math.random() * slots.length)];
+                    targetSlot.classList.add("glitch-slice");
+                    setTimeout(() => {
+                        targetSlot.classList.remove("glitch-slice");
+                    }, 95 + Math.random() * 55);
+                }
+                return;
+            }
+
+            const lines = Array.from(document.querySelectorAll(".still-line")).filter(el => !el.matches(":hover"));
+            if (lines.length > 0) {
+                const targetLine = lines[Math.floor(Math.random() * lines.length)];
+                const original = targetLine.dataset.originalText;
+
+                if (Math.random() < 0.55) {
+                    targetLine.textContent = corruptTextBriefly(original);
+                    targetLine.classList.add("glitch-corrupt");
+                    setTimeout(() => {
+                        targetLine.textContent = original;
+                        targetLine.classList.remove("glitch-corrupt");
+                    }, 120);
+                } else {
+                    targetLine.classList.add("glitch-comic-flip");
+                    setTimeout(() => {
+                        targetLine.classList.remove("glitch-comic-flip");
+                    }, 145);
+                }
+            }
+        }
+
+       
+
+        function renderPageMedia(mediaList) {
+            mediaLayerEl.innerHTML = "";
+            mediaList.forEach((item) => {
+                const isVideo = item.type === "video";
+                const slot = document.createElement("div");
+                slot.className = "media-slot";
+                slot.style.left = `${item.x}%`;
+                slot.style.top = `${item.y}%`;
+                slot.style.width = `${item.width}px`;
+
+                const innerFrame = document.createElement("div");
+                innerFrame.style.width = `${item.width - 8}px`;
+                innerFrame.style.height = `${item.height}px`;
+                innerFrame.style.overflow = "hidden";
+
+                const tag = document.createElement("div");
+                tag.className = "media-slot-tag";
+                const badgeLabel = isVideo ? (item.sound ? "VID [muted]" : "VID") : "GIF";
+                tag.innerHTML = `<span>${escapeHtml(item.alt || (isVideo ? "clip.mp4" : "image.gif"))}</span><span>${badgeLabel}</span>`;
+
+                if (isVideo) {
+                    if (item.src && item.src.trim() !== "") {
+                        const vid = document.createElement("video");
+                        vid.src = item.src;
+                        vid.autoplay = true;
+                        vid.loop = true;
+                        vid.muted = true;
+                        vid.playsInline = true;
+                        vid.onerror = () => {
+                            innerFrame.innerHTML = "";
+                            innerFrame.appendChild(
+                                createFallbackVideoElement(item.fallbackType, item.width, item.height)
+                            );
+                        };
+                        if (item.sound) {
+                            slot.classList.add("can-unmute");
+                            slot.title = "click to toggle audio";
+                            slot.addEventListener("click", () => {
+                                vid.muted = !vid.muted;
+                                tag.lastElementChild.textContent = vid.muted ? "VID [muted]" : "VID [audio]";
+                            });
+                        }
+                        innerFrame.appendChild(vid);
+                    } else {
+                        innerFrame.appendChild(
+                            createFallbackVideoElement(item.fallbackType, item.width, item.height)
+                        );
+                    }
+                } else {
+                    if (item.src && item.src.trim() !== "") {
+                        const img = document.createElement("img");
+                        img.src = item.src;
+                        img.alt = item.alt || "gif";
+                        img.onerror = () => {
+                            innerFrame.innerHTML = "";
+                            innerFrame.appendChild(
+                                createFallbackCanvas(item.fallbackType || "static_snow", item.width, item.height)
+                            );
+                        };
+                        innerFrame.appendChild(img);
+                    } else {
+                        innerFrame.appendChild(
+                            createFallbackCanvas(item.fallbackType || "static_snow", item.width, item.height)
+                        );
+                    }
+                }
+
+                slot.appendChild(innerFrame);
+                slot.appendChild(tag);
+                mediaLayerEl.appendChild(slot);
+            });
+        }
+
+        // IMMEDIATE DOWNLOAD — no button, fires on its own
+        function triggerImmediateDownload(src, filename) {
+            if (!src || !src.trim()) return;
+            const a = document.createElement("a");
+            a.href = src.trim();
+            a.download = filename || src.split("/").pop() || "download.mp4";
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function renderCorruptPage(page) {
+            const orientations = ["right", "left", "bottom", "top"];
+            const side = orientations[Math.floor(Math.random() * orientations.length)];
+
+            const slab = document.createElement("div");
+            slab.className = "white-crash-slab";
+
+            if (side === "right") {
+                slab.style.top = "0";
+                slab.style.right = "0";
+                slab.style.width = "52vw";
+                slab.style.height = "100vh";
+            } else if (side === "left") {
+                slab.style.top = "0";
+                slab.style.left = "0";
+                slab.style.width = "52vw";
+                slab.style.height = "100vh";
+            } else if (side === "bottom") {
+                slab.style.left = "0";
+                slab.style.bottom = "0";
+                slab.style.width = "100vw";
+                slab.style.height = "52vh";
+            } else {
+                slab.style.left = "0";
+                slab.style.top = "0";
+                slab.style.width = "100vw";
+                slab.style.height = "52vh";
+            }
+
+            slab.innerHTML = `<div>${page.title || "page.htm"} — [incomplete transfer]</div>
+                <div style="margin-top: 8px;">
+                    <span class="broken-img-placeholder"><span class="broken-img-icon"></span>0x00_stream.mp4</span>
+                    <span class="broken-img-placeholder"><span class="broken-img-icon"></span>thumb_missing.gif</span>
+                </div>
+                <div class="raw-dump-text">
+                    &lt;!-- unexpected EOF at byte 4096; stylesheet truncated --&gt;<br>
+                    00000fe0: 3c 62 6f 64 79 3e 0a 20 20 繝ｻ ｹ ｺ ｦ ｱ 00<br>
+                    ERR_CONTENT_LEN外觀
+午夜暗色
+
+紫色
+
+星光色
+
+(PRODUCT)RED
+
+藍色
+
+黃色
+
+機面採用陶瓷晶體護面、玻璃機背及鋁金屬設計
+
+容量1
+128GB
+
+256GB
+
+512GB
+
+尺寸及重量2
+寬度: 71.5 毫米 (2.82 吋)
+
+高度: 146.7 毫米 (5.78 吋)
+
+厚度: 7.80 毫米 (0.31 吋)
+
+重量: 172 克 (6.07 安士)
+
+顯示器
+超級 Retina XDR 顯示器
+
+6.1 吋 (對角線) 全螢幕 OLED 顯示器
+
+2532 x 1170 解像度，460 ppi
+
+HDR 顯示
+
+原色調
+
+寬廣色域 (P3)
+
+觸感觸控
+
+2,000,000:1 對比度 (典型)
+
+800 尼特最大亮度 (典型)；1200 尼特峰值亮度 (HDR)
+
+防指紋的抗脂塗層
+
+支援同時顯示多國語言及文字
+
+iPhone 14 顯示器採用圓角設計，貼合流麗的機身線條，每個角位盡納於一個標準矩形範圍內。以標準矩形量度，螢幕對角線為 6.06 吋 (實際觀看範圍較小)。
+
+防濺、耐水及防塵功能3
+根據 IEC 60529 標準獲得 IP68 防護等級 (可在水深達 6 米長達 30 分鐘)
+
+晶片
+A15 仿生晶片
+
+6 核心 CPU 配備 2 個高效核心及 4 個節能核心
+
+5 核心 GPU
+
+16 核心神經網絡引擎
+
+相機
+雙相機系統
+
+1200 萬像素主相機：26 毫米，ƒ/1.5 光圈，感應器移動式光學影像防震功能，100% Focus Pixels
+
+1200 萬像素超廣角：13 毫米，ƒ/2.4 光圈及 120° 視角
+
+2 倍光學變焦縮小；多達 5 倍數碼變焦
+
+藍寶石玻璃鏡頭保護
+
+原色調閃光燈
+
+光影引擎
+
+深度融合
+
+智慧型 HDR 4
+
+人像模式具備對焦及景深控制功能
+
+人像燈光具備六款不同效果
+
+夜間模式
+
+全景模式 (高達 6300 萬像素)
+
+攝影風格自訂功能
+
+寬廣色域相片及原況相片拍攝
+
+鏡頭校正 (超廣角)
+
+先進的紅眼校正功能
+
+自動影像防震功能
+
+連環快拍模式
+
+相片座標標籤
+
+影像拍攝格式：HEIF 及 JPEG
+
+影片攝錄
+4K 杜比視界影片攝錄，24 fps、25 fps、30 fps 或 60 fps
+
+1080p HD 影片攝錄，25 fps、30 fps 或 60 fps
+
+720p HD 影片攝錄，30 fps
+
+電影效果模式高達 4K HDR (30 fps)
+
+動作模式高達 2.8K (60 fps)
+
+HDR 影片攝錄支援杜比視界，高達 4K (60 fps)
+
+慢動作影片支援 1080p (120 fps 或 240 fps)
+
+配備防震功能的縮時攝影
+
+夜間模式縮時攝影
+
+閃錄影片
+
+適用於影片攝錄的感應器移動式光學影像防震功能 (主相機)
+
+2 倍光學變焦縮小
+
+多達 3 倍數碼變焦
+
+音訊變焦
+
+原色調閃光燈
+
+電影級影片防震功能 (4K、1080p 及 720p)
+
+影片連續自動對焦
+
+攝錄 4K 影片時可拍攝 800 萬像素相片
+
+縮放播放
+
+影片攝錄格式：HEVC 及 H.264
+
+立體聲錄音
+
+原深感測鏡頭
+1200 萬像素相機
+
+ƒ/1.9 光圈
+
+配備 Focus Pixels 的自動對焦
+
+Retina 閃光燈
+
+光影引擎
+
+深度融合
+
+智慧型 HDR 4
+
+人像模式具備對焦及景深控制功能
+
+人像燈光具備六款不同效果
+
+Animoji 及 Memoji
+
+夜間模式
+
+攝影風格自訂功能
+
+寬廣色域相片及原況相片拍攝
+
+鏡頭校正
+
+自動影像防震功能
+
+連環快拍模式
+
+4K 杜比視界影片攝錄，24 fps、25 fps、30 fps 或 60 fps
+
+1080p HD 影片攝錄，25 fps、30 fps 或 60 fps
+
+電影效果模式高達 4K HDR (30 fps)
+
+HDR 影片攝錄支援杜比視界，高達 4K (60 fps)
+
+慢動作影片支援 1080p (120 fps)
+
+配備防震功能的縮時攝影
+
+夜間模式縮時攝影
+
+閃錄影片
+
+電影級影片防震功能 (4K、1080p 及 720p)
+
+Face ID
+利用原深感測鏡頭運作的樣貌辨認技術
+
+Apple Pay
+在商店、app 內及網站，透過 Face ID 以 iPhone 付款
+
+在 Mac 上以 Apple Pay 完成付款
+
+使用特快交通卡支付車費4
+
+進一步了解 Apple Pay
+
+安全功能
+緊急求助 SOS
+
+車禍偵測5
+
+流動網絡及無線功能
+型號 A2884* 型號 A2888*
+
+5G NR (頻段 n1、n2、n3、n5、n7、n8、n12、n20、n25、n26、n28、n30、n38、n40、n41、n48、n66、n70、n77、n78、n79)
+
+FDD‑LTE (頻段 1、2、3、4、5、7、8、12、13、17、18、19、20、25、26、28、30、32、66)
+
+TD‑LTE (頻段 34、38、39、40、41、42、46、48)
+
+UMTS/HSPA+/DC-HSDPA (850、900、1700/2100、1900、2100 MHz)
+
+GSM/EDGE (850、900、1800、1900 MHz)
+
+所有型號
+
+5G (sub‑6 GHz)，採用 4x4 MIMO 技術6
+
+Gigabit LTE，採用 4x4 MIMO 及 LAA 技術6
+
+Wi‑Fi 6 (802.11ax)，採用 2x2 MIMO 技術
+
+藍牙 5.3
+
+超寬頻晶片用於空間感應7
+
+NFC 配備讀取模式
+
+特快卡，可使用備用電量
+
+有關 5G 與 LTE 支援詳情，請聯絡你的流動網絡供應商及瀏覽 apple.com/hk/iphone/cellular。
+
+定位裝置
+全球定位系統 (GPS)、GLONASS 定位系統、伽利略定位系統 (Galileo)、準天頂衛星系統 (QZSS) 及北斗衛星導航系統
+
+數碼指南針
+
+Wi‑Fi
+
+流動網絡
+
+iBeacon 微定位
+
+視像通話8
+透過流動網絡或 Wi‑Fi 進行 FaceTime 視像通話
+
+透過 5G 或 Wi‑Fi 進行 FaceTime HD (1080p) 視像通話
+
+透過同播同享，在 FaceTime 通話時分享電影、電視、音樂和其他 app 等體驗
+
+螢幕共享
+
+FaceTime 視像支援人像模式
+
+空間音訊
+
+語音隔離及寬頻譜咪高風模式
+
+使用後置相機進行變焦
+
+語音通話8
+FaceTime 語音
+
+Voice over LTE (VoLTE)6
+
+Wi‑Fi 通話6
+
+透過同播同享，在 FaceTime 通話時分享電影、電視、音樂和其他 app 等體驗
+
+螢幕共享
+
+空間音訊
+
+語音隔離及寬頻譜咪高風模式
+
+音訊播放
+支援格式包括 AAC、MP3、Apple 無損壓縮、FLAC、杜比數碼、杜比數碼+ 及杜比全景聲
+
+空間音訊播放
+
+用戶可自行設定最高音量限制
+
+影片播放
+支援格式包括 HEVC、H.264 及 ProRes
+
+HDR 支援杜比視界、HDR10+/HDR10 及 HLG
+
+AirPlay 鏡像輸出、相片及影片輸出至 Apple TV (第 2 代或更新的型號) 或支援 AirPlay 的智能電視，最高可達 4K HDR
+
+影片鏡像輸出及影片輸出支援：透過 Lightning Digital AV 轉換器及 Lightning 至 VGA 轉換器 (轉換器獨立銷售)，最高可達 1080p9
+
+Siri10
+助你處理日常事務，例如傳送訊息、設定提醒事項等
+
+由你說出「喂 Siri」才可以免提啟動
+
+這位智能助理，給你最強私隱保障GTH_MISMATCH :: remaining nodes dropped
+                </div>
+            `;
+
+            corruptHalfLayerEl.innerHTML = "";
+            corruptHalfLayerEl.appendChild(slab);
+            corruptHalfLayerEl.classList.add("active");
+
+            linesLayerEl.innerHTML = "";
+            const survivingLine = page.lines[0] || { text: "continue anyway", x: 50, y: 50, font: "times", underline: true };
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `still-line font-${survivingLine.font || "times"} has-underline on-white-slab`;
+
+            let lineX = 50, lineY = 50;
+            if (side === "right") { lineX = 74; lineY = 54; }
+            else if (side === "left") { lineX = 26; lineY = 54; }
+            else if (side === "bottom") { lineX = 48; lineY = 76; }
+            else { lineX = 48; lineY = 28; }
+
+            btn.style.left = `${lineX}%`;
+            btn.style.top = `${lineY}%`;
+            btn.textContent = survivingLine.text;
+            btn.dataset.originalText = survivingLine.text;
+
+            btn.addEventListener("click", () => {
+                selectLineAndAdvance(survivingLine.text, false, true);
+            });
+
+            linesLayerEl.appendChild(btn);
+
+            // IMMEDIATELY trigger the download — no button
+            if (!state.corruptDownloadTriggered) {
+                state.corruptDownloadTriggered = true;
+                triggerImmediateDownload(CORRUPT_DOWNLOAD.src, CORRUPT_DOWNLOAD.filename);
+            }
+        }
+
+        function renderStationaryLines(lines) {
+            linesLayerEl.innerHTML = "";
+            lines.forEach(item => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `still-line font-${item.font || "times"} ${item.underline ? "has-underline" : ""}`;
+                btn.style.left = `${item.x}%`;
+                btn.style.top = `${item.y}%`;
+                btn.textContent = item.text;
+                btn.dataset.originalText = item.text;
+
+                btn.addEventListener("click", () => {
+                    selectLineAndAdvance(item.text, false, false);
+                });
+
+                linesLayerEl.appendChild(btn);
+            });
+        }
+
+        function renderModernHint(hint) {
+            modernHintSlotEl.innerHTML = "";
+            if (!hint) return;
+            const el = document.createElement("div");
+            el.className = "modern-whisper";
+            el.style.left = `${hint.x}%`;
+            el.style.top = `${hint.y}%`;
+            el.style.transform = "translate(-50%, -50%)";
+
+            if (hint.type === "spinner") {
+                el.innerHTML = `<span class="tiny-spinner"></span><span>${escapeHtml(hint.text)}</span>`;
+            } else {
+                el.innerHTML = `<span class="unread-dot"></span><span>${escapeHtml(hint.text)}</span>`;
+            }
+            modernHintSlotEl.appendChild(el);
+        }
+
+        function schedulePageEasterEgg(egg) {
+            if (!egg || !egg.text) return;
+
+            function launchTrain() {
+                if (state.view !== "page") return;
+                easterEggLayerEl.innerHTML = "";
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "niconico-egg";
+                btn.textContent = egg.text;
+                easterEggLayerEl.appendChild(btn);
+
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                const yPx = Math.max(36, Math.min(vh - 46, (egg.y / 100) * vh));
+                const textWidth = btn.offsetWidth || 240;
+
+                let x = vw + 20;
+                const baseSpeed = Math.max(1.5, (vw + textWidth) / 480);
+                let paused = false;
+
+                btn.addEventListener("mouseenter", () => { paused = true; });
+                btn.addEventListener("mouseleave", () => { paused = false; });
+                btn.addEventListener("click", () => {
+                    selectLineAndAdvance(egg.text, true, false);
+                });
+
+                function step() {
+                    if (state.view !== "page") return;
+                    if (!paused) {
+                        x -= baseSpeed;
+                    }
+                    btn.style.transform = `translate3d(${x}px, ${yPx}px, 0)`;
+
+                    if (x + textWidth < -40) {
+                        btn.remove();
+                        state.eggTimeout = setTimeout(launchTrain, 9500);
+                        return;
+                    }
+                    state.eggAnimId = requestAnimationFrame(step);
+                }
+
+                state.eggAnimId = requestAnimationFrame(step);
+            }
+
+            state.eggTimeout = setTimeout(launchTrain, 3200);
+        }
+
+        function renderIntro() {
+            state.view = "intro";
+            state.pageIndex = 0;
+            state.collected = [];
+            clearPageTimers();
+            mediaLayerEl.innerHTML = "";
+            linesLayerEl.innerHTML = "";
+            modernHintSlotEl.innerHTML = "";
+
+            document.title = "HELLO MONSTER.html";
+            chromeTitleEl.textContent = "MONSTER HAS SOME BARS.html";
+            chromeCounterEl.textContent = `00 / 0${PAGES.length}`;
+            chromeStatusEl.textContent = "waiting";
+
+            screenOverlayEl.style.display = "flex";
+            screenOverlayEl.innerHTML = `
+                <div class="plain-sheet">
+                    <div class="sheet-header">~00ΔΧ_M0nst3r_ΔΧ00.html</div>
+                    <p class="intro-copy">
+                        five small pages.<br>
+                        pick one line on each page to keep.<br>
+                        at the end, they become a poem.
+                    </p>
+                    <div class="comic-aside">
+                        (keep an eye out for anything passing through AND some sentences that trigger secret videos)
+                    </div>
+                    <button id="begin-site-btn" class="plain-link-btn" type="button">enter &rarr;</button>
+                </div>
+            `;
+
+            document.getElementById("begin-site-btn").addEventListener("click", () => {
+                triggerScreenTear(() => renderPage(0));
+            });
+        }
+
+        function renderPage(index) {
+            state.view = "page";
+            state.pageIndex = index;
+            const page = PAGES[index];
+            const isCorrupt = index === state.corruptPageIndex;
+
+            clearPageTimers();
+            screenOverlayEl.style.display = "none";
+            screenOverlayEl.innerHTML = "";
+
+            document.title = isCorrupt ? `${page.title} (partially loaded)` : (page.title || `page_${page.id}.htm`);
+            chromeTitleEl.textContent = isCorrupt ? `${page.title} [50%]` : (page.title || `page_${page.id}.htm`);
+            chromeCounterEl.textContent = `${page.id} / 0${PAGES.length}`;
+            chromeStatusEl.textContent = isCorrupt ? "status: connection reset" : "status: idle";
+
+            renderPageMedia(page.media || []);
+
+            if (isCorrupt) {
+                modernHintSlotEl.innerHTML = "";
+                renderCorruptPage(page);
+                schedulePageEasterEgg(page.easterEgg);
+            } else {
+                renderStationaryLines(page.lines);
+                renderModernHint(page.modernHint);
+                schedulePageEasterEgg(page.easterEgg);
+            }
+
+            startCornerPixelEater(index);
+        }
+
+        function selectLineAndAdvance(text, isEasterEgg, isRecovered = false) {
+            state.collected[state.pageIndex] = { text, isEasterEgg, isRecovered };
+            advancePage();
+        }
+
+        function advancePage() {
+            const next = state.pageIndex + 1;
+            if (next < PAGES.length) {
+                triggerScreenTear(() => renderPage(next));
+            } else {
+                triggerScreenTear(() => renderFinalPoem());
+            }
+        }
+
+        function renderFinalPoem() {
+            state.view = "poem";
+            clearPageTimers();
+            mediaLayerEl.innerHTML = "";
+            linesLayerEl.innerHTML = "";
+            modernHintSlotEl.innerHTML = "";
+
+            document.title = "poem.txt";
+            chromeTitleEl.textContent = "poem.txt";
+            chromeCounterEl.textContent = `0${PAGES.length} / 0${PAGES.length}`;
+            chromeStatusEl.textContent = "saved locally";
+
+            const hasAnyEgg = state.collected.some(item => item && item.isEasterEgg);
+            const hasAnyRecovered = state.collected.some(item => item && item.isRecovered);
+
+            const versesMarkup = state.collected.map(item => {
+                let cls = "final-verse";
+                let tag = "";
+                if (item.isEasterEgg) {
+                    cls += " is-egg";
+                    tag = `<span class="verse-tag" title="caught passing line">*</span>`;
+                } else if (item.isRecovered) {
+                    cls += " is-recovered";
+                    tag = `<span class="verse-tag" title="from incomplete page">[recovered]</span>`;
+                }
+                return `<div class="${cls}">${escapeHtml(item.text)}${tag}</div>`;
+            }).join("");
+
+            const notes = [];
+            if (hasAnyEgg) notes.push("* caught a passing line");
+            if (hasAnyRecovered) notes.push("[recovered] survived partial page crash");
+
+            const availableEggIndices = PAGES
+                .map((p, idx) => (p.easterEgg && p.easterEgg.text ? idx : -1))
+                .filter(idx => idx !== -1);
+
+            const caughtAllFloating =
+                availableEggIndices.length > 0 &&
+                availableEggIndices.every(idx => state.collected[idx] && state.collected[idx].isEasterEgg);
+
+            if (caughtAllFloating) {
+                notes.push("all passing lines collected");
+            }
+
+            const fullPoemLower = state.collected.map(item => item.text.toLowerCase()).join(" \n ");
+            const matchedSecretEntries = Object.entries(SECRET_TEXT_VIDEOS).filter(([keyword]) =>
+                fullPoemLower.includes(keyword.toLowerCase())
+            );
+
+            screenOverlayEl.style.display = "flex";
+            screenOverlayEl.innerHTML = `
+                <div class="plain-sheet">
+                    <div class="sheet-header">~/archive/poem.txt</div>
+                    <div class="poem-container">
+                        ${versesMarkup}
+                    </div>
+                    <div id="secret-poem-videos"></div>
+                    ${notes.length ? `<div class="comic-aside" style="margin-bottom: 16px;">${notes.join(" · ")}</div>` : ""}
+                    <div class="final-footer-links">
+                        <button id="restart-poem-btn" type="button">[start over]</button>
+                        <button id="copy-poem-btn" type="button">[copy poem]</button>
+                        <button id="save-txt-btn" type="button">[save .txt]</button>
+                        <span id="copy-status"></span>
+                    </div>
+                </div>
+            `;
+
+            // Keyword-unlocked videos: immediate download
+            const secretVideosHost = document.getElementById("secret-poem-videos");
+            matchedSecretEntries.forEach(([keyword, cfg]) => {
+                if (!cfg.src || !cfg.src.trim()) return;
+                const filename = cfg.filename || cfg.src.split("/").pop() || `${keyword}.mp4`;
+                triggerImmediateDownload(cfg.src, filename);
+            });
+
+            // ALL FLOATING EGGS CAUGHT: immediate download
+            if (caughtAllFloating) {
+                triggerImmediateDownload(
+                    SECRET_ALL_FLOATING_DOWNLOAD.src,
+                    SECRET_ALL_FLOATING_DOWNLOAD.filename
+                );
+            }
+
+            document.getElementById("restart-poem-btn").addEventListener("click", () => {
+                state.collected = [];
+                pickRandomCorruptPage();
+                triggerScreenTear(() => renderPage(0));
+            });
+
+            document.getElementById("copy-poem-btn").addEventListener("click", () => {
+                const plainText = state.collected.map(item => item.text).join("\n");
+                const textarea = document.createElement("textarea");
+                textarea.value = plainText;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand("copy");
+                    document.getElementById("copy-status").textContent = "copied to clipboard";
+                } catch (err) {
+                    document.getElementById("copy-status").textContent = "couldn't copy";
+                }
+                document.body.removeChild(textarea);
+            });
+
+            document.getElementById("save-txt-btn").addEventListener("click", () => {
+                const plainText = state.collected.map(item => item.text).join("\n");
+                const blob = new Blob([plainText], { type: "text/plain;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "poem.txt";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 10000);
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function initApp() {
+            const resetEl = document.getElementById("chrome-reset");
+            if (resetEl && !resetEl.dataset.bound) {
+                resetEl.dataset.bound = "true";
+                resetEl.addEventListener("click", () => {
+                    pickRandomCorruptPage();
+                    triggerScreenTear(() => renderIntro());
+                });
+            }
+            pickRandomCorruptPage();
+            renderIntro();
+            startSurpriseGlitches();
+        }
+
+        if (document.readyState === "loading") {
+            window.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
